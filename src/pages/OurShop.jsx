@@ -37,14 +37,14 @@ const OurShop = () => {
     <TabPanel>
   <div className="grid grid-cols-3 gap-8 my-8">
       {
- saladMenu.map(item=><OrderCard key={item.id}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
+ saladMenu.map(item=><OrderCard key={item.id} category={item?.category}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
   }
   </div>
     </TabPanel>
     <TabPanel>
       <div className="grid grid-cols-3 gap-8 my-8">
       {
-  pizzaMenu.map(item=><OrderCard key={item.id}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
+  pizzaMenu.map(item=><OrderCard key={item.id} category={item?.category}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
   }
   </div>
     </TabPanel>
@@ -52,21 +52,21 @@ const OurShop = () => {
     <TabPanel>
       <div className="grid grid-cols-3 gap-8 my-8">
       {
-  soupMenu.map(item=><OrderCard key={item.id}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
+  soupMenu.map(item=><OrderCard key={item.id} category={item?.category}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
   }
   </div>
     </TabPanel>
     <TabPanel>
      <div className="grid grid-cols-3 gap-8 my-8">
       {
-  saladMenu.map(item=><OrderCard key={item.id}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
+  saladMenu.map(item=><OrderCard key={item.id} category={item?.category}  price={item.price}  image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
   }
   </div>
     </TabPanel>
     <TabPanel>
        <div className="grid grid-cols-3 gap-8 my-8">
       {
-  drinksMenu.map(item=><OrderCard key={item.id} price={item.price} image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
+  drinksMenu.map(item=><OrderCard key={item.id} category={item?.category} price={item.price} image={item.image} name={item.name} details={item.recipe} id={item._id}></OrderCard>)
   }
   </div>
     </TabPanel>

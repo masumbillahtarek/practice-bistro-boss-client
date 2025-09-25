@@ -3,6 +3,7 @@ import SectionTitle from "../components/SectionTitle";
 import useCart from "../customHook/useCart";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { Link } from "react-router-dom";
 
 
 const MyCart = () => {
@@ -47,7 +48,9 @@ const MyCart = () => {
          <div className="flex justify-evenly items-center text-2xl my-4">
             <h3>TOTAL ORDERS : {cart?.length}</h3>
             <h3>TOTAL PRICE : ${totalPrice}</h3>
-            <button className="btn btn-accent">pay</button>
+          {
+            cart.length>0? <Link to='/dashboard/payment'> <button className="btn btn-accent">pay</button></Link>:<button disabled className="btn btn-accent">pay</button>
+          }
          </div>
        <div className="overflow-x-auto">
   <table className="table w-full">

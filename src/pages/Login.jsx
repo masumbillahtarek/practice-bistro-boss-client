@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import bg1 from '../assets/others/authentication2.png'
 import { FaGoogle, FaHome } from 'react-icons/fa';
 import { loadCaptchaEnginge, LoadCanvasTemplate, validateCaptcha } from 'react-simple-captcha';
@@ -11,6 +11,9 @@ const Login = () => {
   const{login}=useContext(AuthContext)
   const [disabled,setDisabled]=useState(true)
   const navigate=useNavigate()
+  const location=useLocation()
+  console.log(location)
+  const from=location.state?.from.pathname || "/"
 const handleLogin=(e)=>{
 e.preventDefault()
 const form=e.target;
@@ -22,7 +25,7 @@ login(email,password)
   .then((result) => {
     const user = result.user;
    console.log(user)
-   navigate('/')
+   navigate(from,{replace:true})
   })
   .catch((error) => {
     const errorCode = error.code;

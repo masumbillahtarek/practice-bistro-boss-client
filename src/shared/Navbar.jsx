@@ -3,18 +3,27 @@ import { Link, NavLink } from "react-router-dom";
 import { AuthContext } from "../authProvider/AuthProvider";
 import '../App.css'
 import useCart from "../customHook/useCart";
+import useAdmin from "../customHook/useAdmin";
 
 const Navbar = () => {
+  const[isAdmin=[]]=useAdmin()
   const{user,logOut}=useContext(AuthContext)
   const [cart]=useCart()
   console.log('Cart Length :', cart)
   const navLink=<>
  <nav className="md:flex gap-2 text-white items-center">
    <li><NavLink to='/'>Home</NavLink></li>
-   <li><NavLink to='/ourMenu'>Our Menu</NavLink></li>
-    <li><NavLink to='/order/drinks'>Our Shop</NavLink></li>
-     <li><NavLink to='/dashboard'>DashBoard</NavLink></li>
-  {user&&   <li><Link to='/dashboard/myCart'><button className="bg-white text-black py-2 px-4 flex gap-2 rounded-md">
+  {
+    !isAdmin?.admin&&<> <li><NavLink to='/ourMenu'>Our Menu</NavLink></li>
+    <li><NavLink to='/order/drinks'>Our Shop</NavLink></li></>
+  }
+    {
+      user&&isAdmin.admin&&<li><NavLink to='/dashboard/adminHome'>DashBoard</NavLink></li>
+    } 
+    {
+      user&&!isAdmin.admin&&<li><NavLink to='/dashboard/userHome'>DashBoard</NavLink></li>
+    }
+  {user&&!isAdmin.admin&&   <li><Link to='/dashboard/myCart'><button className="bg-white text-black py-2 px-4 flex gap-2 rounded-md">
   Show Added Card
   <div className="bg-secondary px-2 text-white rounded-xl">+{cart?.length}</div>
 </button></Link></li>}

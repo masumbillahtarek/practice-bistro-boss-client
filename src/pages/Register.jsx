@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import bg1 from '../assets/others/authentication2.png'
 import { FaGoogle, FaHome } from 'react-icons/fa';
 import { loadCaptchaEnginge, LoadCanvasTemplate, validateCaptcha } from 'react-simple-captcha';
@@ -14,6 +14,9 @@ const Register = () => {
     useTitle('Bistro Boss | Register')
     const{createUser,updateMyProfile}=useContext(AuthContext)
       const [disabled,setDisabled]=useState(true)
+      const navigate=useNavigate()
+      const location=useLocation()
+      const from=location.state?.from?.pathname || '/'
     const handleRegister=(e)=>{
     e.preventDefault()
     const form=e.target;
@@ -35,15 +38,15 @@ const photo=form.photo.value;
     console.log(res.data)
     if(res.data.insertedId){
       Swal.fire({
-  position: "top-end",
+  position: "center",
   icon: "success",
   title: "Your work has been saved",
   showConfirmButton: false,
   timer: 2000
 });
- navigate('/')
+
     }
- 
+  navigate(from,{replace:true})
   })
 }).catch((error) => {
 console.log(' An error occurred',error)

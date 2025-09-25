@@ -1,18 +1,37 @@
 import { useContext } from "react";
 import { FaGoogle } from "react-icons/fa";
 import { AuthContext } from "../authProvider/AuthProvider";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import Swal from "sweetalert2";
 
 
 const GoogleLogin = () => {
     const{loginWithGoogle}=useContext(AuthContext)
     const navigate=useNavigate()
+    const location=useLocation()
+    const from=location.state?.from?.pathname ||"/"
     const handleGoogleLogin=()=>{
  loginWithGoogle()
    .then((result) => {
     const user = result.user;
   console.log(user)
-  navigate('/')
+  const userData={email:user?.email,name:user?.displayName}
+  axios.post('http://localhost:5000/users',userData)
+  .then(res=>{
+    console.log(res.data)
+    if(res.data.insertedId){
+      Swal.fire({
+  position: "center",
+  icon: "success",
+  title: "Your work has been saved",
+  showConfirmButton: false,
+  timer: 2000
+});
+ 
+    }
+ navigate(from,{replace:true})
+  })
   }).catch((error) => {
     
     const errorCode = error.code;

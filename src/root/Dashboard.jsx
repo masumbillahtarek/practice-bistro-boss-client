@@ -2,12 +2,15 @@ import { FaBook, FaCapsules, FaCartPlus, FaDollarSign, FaHome, FaUsers } from "r
 import { FaCartShopping, FaList } from "react-icons/fa6";
 import { NavLink, Outlet } from "react-router-dom";
 import useCart from "../customHook/useCart";
+import useAdmin from "../customHook/useAdmin";
 
 
 
 const Dashboard = () => {
     const[cart]=useCart()
-    const isAdmin=true;
+    const[isAdmin]=useAdmin()
+    console.log('IsAdmin',isAdmin)
+   // const isAdmin=true;
     return (
         <div className="flex gap-6 mr-6">
          <ul className="menu bg-[#D1A054] w-72 min-h-screen  ">
@@ -15,7 +18,7 @@ const Dashboard = () => {
  
 <nav>
     {
-        isAdmin?<>
+        isAdmin.admin?<>
           <li>
     <NavLink to='/dashboard/adminHome' className="ml-4 text-xl mb-2">
    <FaHome></FaHome>

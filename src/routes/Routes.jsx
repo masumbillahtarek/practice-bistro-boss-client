@@ -16,6 +16,9 @@ import AdminHome from "../dashboardPages/AdminHome";
 import AddItem from "../dashboardPages/AddItem";
 import ManageItems from "../dashboardPages/ManageItems";
 import ManageUsers from "../dashboardPages/ManageUsers";
+import UpdateMenu from "../dashboardPages/UpdateMenu";
+import AdminRoute from "../privateRoute/AdminRoute";
+import Payment from "../dashboardPages/Payment";
 
 
 const router = createBrowserRouter([
@@ -50,32 +53,41 @@ const router = createBrowserRouter([
     children:[
       {
         path:'userHome',
-        element:<UserHome></UserHome>
+        element:<PrivateRoute><UserHome></UserHome></PrivateRoute>
       },
       {
         path:'myCart',
-        element:<MyCart></MyCart>
+        element:<PrivateRoute><MyCart></MyCart></PrivateRoute>
       },
       {
         path:'paymentHistory',
-        element:<PaymentHistory></PaymentHistory>
+        element:<PrivateRoute><PaymentHistory></PaymentHistory></PrivateRoute>
+      },
+      {
+  path:'payment',
+  element:<Payment></Payment>
       },
       //Now Admin Related Path
       {
         path:'adminHome',
-        element:<AdminHome></AdminHome>
+        element:<AdminRoute><AdminHome></AdminHome></AdminRoute>
       },
       {
         path:'addItem',
-        element:<AddItem></AddItem>
+        element:<AdminRoute><AddItem></AddItem></AdminRoute>
       },
       {
         path:'manageItems',
-        element:<ManageItems></ManageItems>
+        element:<AdminRoute><ManageItems></ManageItems></AdminRoute>
       },
       {
         path:'manageUsers',
-        element:<ManageUsers></ManageUsers>
+        element:<AdminRoute><ManageUsers></ManageUsers></AdminRoute>
+      },
+      {
+        path:'updateMenu/:id',
+        element:<AdminRoute><UpdateMenu></UpdateMenu></AdminRoute>,
+        loader:({params})=>fetch(`http://localhost:5000/menu/${params.id}`)
       }
     ]
   }
